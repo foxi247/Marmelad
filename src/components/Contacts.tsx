@@ -41,7 +41,11 @@ export function Contacts() {
     ].join("\n");
 
     const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    const openedWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!openedWindow) {
+      window.location.href = whatsappUrl;
+    }
+
     form.reset();
   };
 
